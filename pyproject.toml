@@ -1,0 +1,79 @@
+[project]
+name = "saccade"
+version = "0.1.0"
+description = "Pure-neural and continuous-math library for tabular and free-text classification and conformal quantile regression"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.12,<3.14"
+keywords = [
+    "tabular",
+    "deep-learning",
+    "quantile-regression",
+    "conformal-prediction",
+    "gaussian-process",
+    "classification",
+    "llm",
+    "multimodal",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "torch>=2.11,<2.12",
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "scikit-learn>=1.5",
+    "scipy>=1.13",
+]
+
+[project.optional-dependencies]
+llm = [
+    "transformers>=4.48",
+    "peft>=0.14",
+    "accelerate>=1.0",
+    "safetensors>=0.4",
+]
+benchmark = [
+    "xgboost>=2.1",
+    "datasets>=3.0",
+    "pyarrow>=17.0",
+    "tabpfn>=2.0",
+    "tabicl>=0.1",
+    "autogluon.tabular[lightgbm,catboost,xgboost]>=1.2",
+]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.8",
+]
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu128" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+explicit = true
+url = "https://download.pytorch.org/whl/cu128"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/saccade"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
